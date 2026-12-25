@@ -1,16 +1,18 @@
-"""Meet Debit -- writes the entry text to /output/entry.txt."""
+"""Meet Debit — Santa's backup reindeer, in one line."""
+
 import os
+from pathlib import Path
 
-TEXT = "Meet Debit, Santa's backup reindeer: he only flies when the others are over budget."
-LIMIT = 160
+ENTRY = "Meet Debit — he only flies when the account is empty, which is every Christmas Eve."
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    print(ENTRY)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        out = Path(output_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
